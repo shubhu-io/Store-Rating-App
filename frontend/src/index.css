@@ -1,0 +1,120 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f7fc;
+  color: #333;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Navbar */
+
+.navbar-custom {
+  background: #0f172a;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.logout-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: #dc2626;
+}
+
+/* Container */
+
+.page-container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 30px;
+}
+
+/* Search */
+
+.search-box {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  font-size: 16px;
+}
+
+/* Cards */
+
+.store-card {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.store-card:hover {
+  transform: translateY(-4px);
+}
+
+.store-name {
+  font-size: 24px;
+  font-weight: bold;
+  color: #111827;
+}
+
+.store-info {
+  color: #6b7280;
+  margin-top: 5px;
+}
+
+.rating-box {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.rating-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.rating-btn:hover {
+  background: #1d4ed8;
+}
+
+.average-rating {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #16a34a;
+}
+
+/* Loading */
+
+.loading {
+  text-align: center;
+  margin-top: 100px;
+}
