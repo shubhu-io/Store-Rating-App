@@ -36,31 +36,31 @@ https://github.com/shubhu-io/Store-Rating-App
 
 ### Login Page
 
-![Login](screenshots/login.png)
+<img src="screenshot/login.png" width="900">
 
 ### Register Page
 
-![Register](screenshots/register.png)
+<img src="screenshot/register.png" width="900">
 
 ### Stores Page
 
-![Stores](screenshots/stores.png)
+<img src="screenshot/stores.png" width="900">
 
 ### Search Functionality
 
-![Search](screenshots/search.png)
+<img src="screenshot/search.png" width="900">
 
 ### Rating Submission
 
-![Rating](screenshots/rating.png)
+<img src="screenshot/rating.png" width="900">
 
 ### Admin Dashboard
 
-![Dashboard](screenshots/dashboard.png)
+<img src="screenshot/dashboard.png" width="900">
 
 ### Database Tables
 
-![Database](screenshots/database.png)
+<img src="screenshot/databases.png" width="900">
 
 ---
 
@@ -102,14 +102,14 @@ StoreRatingApp
 │   ├── package.json
 │   └── vite.config.js
 │
-├── screenshots
+├── screenshot
 │   ├── login.png
 │   ├── register.png
 │   ├── stores.png
 │   ├── search.png
 │   ├── rating.png
 │   ├── dashboard.png
-│   └── database.png
+│   └── databases.png
 │
 └── README.md
 ```
@@ -134,7 +134,7 @@ npm install
 npm run start:dev
 ```
 
-Backend will run on:
+Backend runs on:
 
 ```text
 http://localhost:5500
@@ -150,7 +150,7 @@ npm install
 npm run dev
 ```
 
-Frontend will run on:
+Frontend runs on:
 
 ```text
 http://localhost:5173
@@ -174,7 +174,7 @@ backend/src/app.module.ts
 
 Example:
 
-```ts
+```typescript
 TypeOrmModule.forRoot({
   type: 'mysql',
   host: 'localhost',
@@ -221,16 +221,16 @@ GET /admin/dashboard
 
 ## ✨ Highlights
 
-* Responsive UI
+* Responsive UI Design
 * Store Search Functionality
-* Rating System
+* Rating System (1–5 Stars)
 * Average Rating Calculation
-* MySQL Integration
-* REST API Architecture
+* MySQL Database Integration
+* RESTful API Architecture
 * Role-Based Access Control
 * Admin Dashboard
 * Custom Logo & Favicon
-* Professional UI Design
+* Professional User Interface
 
 ---
 
@@ -243,11 +243,9 @@ B.Tech Computer Science & Engineering
 Aurangabad, Maharashtra
 
 LinkedIn:
-
 https://www.linkedin.com/in/shubham-mane-dev/
 
 GitHub:
-
 https://github.com/shubhu-io
 
 ---
