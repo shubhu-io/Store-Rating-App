@@ -67,12 +67,11 @@ function AdminDashboard() {
         </button>
       </div>
 
-      {/* Welcome Card */}
+      {/* Welcome */}
       <div
-        className="card shadow-sm mb-4"
+        className="card shadow-sm mb-4 border-0"
         style={{
           borderRadius: '15px',
-          border: 'none',
         }}
       >
         <div className="card-body">
@@ -86,29 +85,22 @@ function AdminDashboard() {
               marginBottom: 0,
             }}
           >
-            Monitor users, stores and ratings
-            from one place.
+            Manage users, stores and ratings from one place.
           </p>
         </div>
       </div>
 
-      {/* Stats Cards */}
+      {/* Statistics */}
       <div className="row g-4">
         <div className="col-md-4">
           <div
-            className="card shadow border-0 h-100"
+            className="card shadow border-0"
             style={{
               borderRadius: '15px',
             }}
           >
             <div className="card-body text-center">
-              <h5
-                style={{
-                  color: '#6b7280',
-                }}
-              >
-                Total Users
-              </h5>
+              <h5>Total Users</h5>
 
               <h1
                 style={{
@@ -124,19 +116,13 @@ function AdminDashboard() {
 
         <div className="col-md-4">
           <div
-            className="card shadow border-0 h-100"
+            className="card shadow border-0"
             style={{
               borderRadius: '15px',
             }}
           >
             <div className="card-body text-center">
-              <h5
-                style={{
-                  color: '#6b7280',
-                }}
-              >
-                Total Stores
-              </h5>
+              <h5>Total Stores</h5>
 
               <h1
                 style={{
@@ -152,19 +138,13 @@ function AdminDashboard() {
 
         <div className="col-md-4">
           <div
-            className="card shadow border-0 h-100"
+            className="card shadow border-0"
             style={{
               borderRadius: '15px',
             }}
           >
             <div className="card-body text-center">
-              <h5
-                style={{
-                  color: '#6b7280',
-                }}
-              >
-                Total Ratings
-              </h5>
+              <h5>Total Ratings</h5>
 
               <h1
                 style={{
@@ -179,49 +159,96 @@ function AdminDashboard() {
         </div>
       </div>
 
-      {/* Overview Section */}
+      {/* Quick Actions */}
       <div
-        className="card shadow mt-5 border-0"
+        className="card shadow mt-4 border-0"
         style={{
           borderRadius: '15px',
         }}
       >
         <div className="card-body">
-          <h4>
-            📊 System Overview
-          </h4>
+          <h4>⚡ Quick Actions</h4>
 
           <hr />
 
-          <div className="row">
-            <div className="col-md-4">
-              <p>
-                👥 Users
-              </p>
+          <div
+            style={{
+              display: 'flex',
+              gap: '12px',
+              flexWrap: 'wrap',
+            }}
+          >
+            <a
+              href="/add-user"
+              className="btn btn-primary"
+            >
+              ➕ Add User
+            </a>
 
-              <h3>
-                {data.totalUsers || 0}
-              </h3>
+            <a
+              href="/add-store"
+              className="btn btn-success"
+            >
+              🏪 Add Store
+            </a>
+
+            <a
+              href="/users"
+              className="btn btn-dark"
+            >
+              👥 View Users
+            </a>
+
+            <a
+              href="/stores-management"
+              className="btn btn-info"
+            >
+              📋 Manage Stores
+            </a>
+
+            <a
+              href="/change-password"
+              className="btn btn-warning"
+            >
+              🔒 Change Password
+            </a>
+
+            <a
+              href="/owner-dashboard"
+              className="btn btn-secondary"
+            >
+              ⭐ Store Owner
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Overview */}
+      <div
+        className="card shadow mt-4 border-0"
+        style={{
+          borderRadius: '15px',
+        }}
+      >
+        <div className="card-body">
+          <h4>📊 System Overview</h4>
+
+          <hr />
+
+          <div className="row text-center">
+            <div className="col-md-4">
+              <p>👥 Users</p>
+              <h3>{data.totalUsers || 0}</h3>
             </div>
 
             <div className="col-md-4">
-              <p>
-                🏪 Stores
-              </p>
-
-              <h3>
-                {data.totalStores || 0}
-              </h3>
+              <p>🏪 Stores</p>
+              <h3>{data.totalStores || 0}</h3>
             </div>
 
             <div className="col-md-4">
-              <p>
-                ⭐ Ratings
-              </p>
-
-              <h3>
-                {data.totalRatings || 0}
-              </h3>
+              <p>⭐ Ratings</p>
+              <h3>{data.totalRatings || 0}</h3>
             </div>
           </div>
         </div>

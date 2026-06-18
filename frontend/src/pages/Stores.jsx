@@ -1,17 +1,13 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import logo from '../assets/logo.png';
 
 function Stores() {
   const [stores, setStores] = useState([]);
   const [search, setSearch] = useState('');
-  const [selectedRatings, setSelectedRatings] =
-    useState({});
-
-  const [averages, setAverages] =
-    useState({});
-
-  const [loading, setLoading] =
-    useState(true);
+  const [selectedRatings, setSelectedRatings] = useState({});
+  const [averages, setAverages] = useState({});
+  const [loading, setLoading] = useState(true);
 
   const user =
     JSON.parse(
@@ -74,10 +70,14 @@ function Stores() {
 
       await loadAverage(storeId);
 
-      alert('Rating Submitted');
+      alert(
+        'Rating Submitted Successfully'
+      );
     } catch (error) {
       console.error(error);
-      alert('Failed');
+      alert(
+        'Failed To Submit Rating'
+      );
     }
   };
 
@@ -92,21 +92,51 @@ function Stores() {
         .toLowerCase()
         .includes(
           search.toLowerCase()
+        ) ||
+      store.address
+        .toLowerCase()
+        .includes(
+          search.toLowerCase()
         )
     );
 
   if (loading) {
     return (
-      <h2 className="loading">
-        Loading Stores...
-      </h2>
+      <div className="text-center mt-5">
+        <h2>
+          Loading Stores...
+        </h2>
+      </div>
     );
   }
 
   return (
     <div className="page-container">
+      {/* Navbar */}
+
       <div className="navbar-custom">
-        <h2>🏪 Store Rating App</h2>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px',
+          }}
+        >
+          <img
+            src={logo}
+            alt="Logo"
+            width="55"
+          />
+
+          <h2
+            style={{
+              margin: 0,
+              color: 'white',
+            }}
+          >
+            Store Rating App
+          </h2>
+        </div>
 
         <button
           className="logout-btn"
@@ -116,19 +146,41 @@ function Stores() {
         </button>
       </div>
 
-      <h4
+      {/* Welcome Card */}
+
+      <div
+        className="card shadow-sm mb-4"
         style={{
-          marginBottom: '20px',
+          borderRadius: '15px',
         }}
       >
-        Welcome{' '}
-        {user.name || 'User'}
-      </h4>
+        <div className="card-body">
+          <h4>
+            Welcome,
+            {' '}
+            {user.name ||
+              'User'}
+            👋
+          </h4>
+
+          <p
+            style={{
+              color: '#6b7280',
+              marginBottom: 0,
+            }}
+          >
+            Search stores and
+            submit ratings.
+          </p>
+        </div>
+      </div>
+
+      {/* Search */}
 
       <input
         type="text"
-        placeholder="Search Store..."
         className="search-box"
+        placeholder="🔍 Search by Store Name or Address"
         value={search}
         onChange={(e) =>
           setSearch(
@@ -137,84 +189,104 @@ function Stores() {
         }
       />
 
-      {filteredStores.map(
-        (store) => (
-          <div
-            key={store.id}
-            className="store-card"
-          >
-            <div className="store-name">
-              {store.name}
-            </div>
+      {/* Store Cards */}
 
-            <div className="store-info">
-              📧 {store.email}
-            </div>
+      {filteredStores.length ===
+      0 ? (
+        <div className="text-center mt-4">
+          <h4>
+            No Stores Found
+          </h4>
+        </div>
+      ) : (
+        filteredStores.map(
+          (store) => (
+            <div
+              key={store.id}
+              className="store-card"
+            >
+              <div className="row">
+                <div className="col-md-8">
+                  <h3 className="store-name">
+                    🏪 {store.name}
+                  </h3>
 
-            <div className="store-info">
-              📍 {store.address}
-            </div>
+                  <p className="store-info">
+                    📧{' '}
+                    {store.email}
+                  </p>
 
-            <div className="average-rating">
-              ⭐ Average Rating:
-              {' '}
-              {averages[
-                store.id
-              ] || 0}
-            </div>
+                  <p className="store-info">
+                    📍{' '}
+                    {store.address}
+                  </p>
 
-            <div className="rating-box">
-              <select
-                className="form-select"
-                style={{
-                  width:
-                    '150px',
-                }}
-                onChange={(e) =>
-                  setSelectedRatings(
-                    {
-                      ...selectedRatings,
-                      [store.id]:
-                        Number(
-                          e.target
-                            .value
-                        ),
-                    }
-                  )
-                }
-              >
-                <option value="1">
-                  1 Star
-                </option>
-                <option value="2">
-                  2 Stars
-                </option>
-                <option value="3">
-                  3 Stars
-                </option>
-                <option value="4">
-                  4 Stars
-                </option>
-                <option value="5">
-                  5 Stars
-                </option>
-              </select>
+                  <p className="average-rating">
+                    ⭐ Average
+                    Rating:
+                    {' '}
+                    <strong>
+                      {averages[
+                        store.id
+                      ] || 0}
+                    </strong>
+                  </p>
+                </div>
 
-              <button
-                className="rating-btn"
-                onClick={() =>
-                  submitRating(
-                    store.id,
-                    selectedRatings[
-                      store.id
-                    ] || 1
-                  )
-                }
-              >
-                Submit Rating
-              </button>
+                <div className="col-md-4 d-flex align-items-center justify-content-end">
+                  <div className="rating-box">
+                    <select
+                      className="form-select"
+                      onChange={(e) =>
+                        setSelectedRatings(
+                          {
+                            ...selectedRatings,
+                            [store.id]:
+                              Number(
+                                e
+                                  .target
+                                  .value
+                              ),
+                          }
+                        )
+                      }
+                    >
+                      <option value="1">
+                        1 Star
+                      </option>
+                      <option value="2">
+                        2 Stars
+                      </option>
+                      <option value="3">
+                        3 Stars
+                      </option>
+                      <option value="4">
+                        4 Stars
+                      </option>
+                      <option value="5">
+                        5 Stars
+                      </option>
+                    </select>
+
+                    <button
+                      className="rating-btn"
+                      onClick={() =>
+                        submitRating(
+                          store.id,
+                          selectedRatings[
+                            store
+                              .id
+                          ] || 1
+                        )
+                      }
+                    >
+                      Submit
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
+          )
         )
       )}
     </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import axios from 'axios';
+import logo from '../assets/logo.png';
 
 function Register() {
   const [form, setForm] = useState({
@@ -10,17 +11,66 @@ function Register() {
   });
 
   const register = async () => {
+    const { name, email, password, address } =
+      form;
+
+    // Name Validation
+    if (
+      name.length < 20 ||
+      name.length > 60
+    ) {
+      alert(
+        'Name must be between 20 and 60 characters'
+      );
+      return;
+    }
+
+    // Email Validation
+    const emailRegex =
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email)) {
+      alert('Invalid Email');
+      return;
+    }
+
+    // Password Validation
+    const passwordRegex =
+      /^(?=.*[A-Z])(?=.*[!@#$%^&*]).{8,16}$/;
+
+    if (
+      !passwordRegex.test(password)
+    ) {
+      alert(
+        'Password must be 8-16 characters and contain at least one uppercase letter and one special character'
+      );
+      return;
+    }
+
+    // Address Validation
+    if (address.length > 400) {
+      alert(
+        'Address cannot exceed 400 characters'
+      );
+      return;
+    }
+
     try {
       await axios.post(
         'http://localhost:5500/auth/register',
         form
       );
 
-      alert('Registration Successful');
+      alert(
+        'Registration Successful'
+      );
 
       window.location.href = '/';
-    } catch (err) {
-      alert('Registration Failed');
+    } catch (error) {
+      console.error(error);
+      alert(
+        'Registration Failed'
+      );
     }
   };
 
@@ -39,9 +89,9 @@ function Register() {
         className="card shadow-lg"
         style={{
           width: '500px',
-          border: 'none',
           borderRadius: '20px',
           overflow: 'hidden',
+          border: 'none',
         }}
       >
         <div
@@ -53,7 +103,14 @@ function Register() {
             padding: '30px',
           }}
         >
-          <h1>🚀</h1>
+          <img
+            src={logo}
+            alt="logo"
+            width="120"
+            style={{
+              marginBottom: '15px',
+            }}
+          />
 
           <h2>Create Account</h2>
 
@@ -75,7 +132,8 @@ function Register() {
             <input
               type="text"
               className="form-control"
-              placeholder="Enter full name"
+              placeholder="Enter Full Name"
+              value={form.name}
               onChange={(e) =>
                 setForm({
                   ...form,
@@ -93,7 +151,8 @@ function Register() {
             <input
               type="email"
               className="form-control"
-              placeholder="Enter email"
+              placeholder="Enter Email"
+              value={form.email}
               onChange={(e) =>
                 setForm({
                   ...form,
@@ -111,7 +170,8 @@ function Register() {
             <input
               type="password"
               className="form-control"
-              placeholder="Enter password"
+              placeholder="Enter Password"
+              value={form.password}
               onChange={(e) =>
                 setForm({
                   ...form,
@@ -127,10 +187,11 @@ function Register() {
               Address
             </label>
 
-            <input
-              type="text"
+            <textarea
               className="form-control"
-              placeholder="Enter address"
+              rows="3"
+              placeholder="Enter Address"
+              value={form.address}
               onChange={(e) =>
                 setForm({
                   ...form,
@@ -163,6 +224,10 @@ function Register() {
               style={{
                 marginLeft:
                   '5px',
+                textDecoration:
+                  'none',
+                fontWeight:
+                  'bold',
               }}
             >
               Login
