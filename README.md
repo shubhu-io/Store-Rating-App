@@ -1,6 +1,12 @@
 # 🏪 Store Rating Application
 
-A full-stack web application that allows users to discover stores, submit ratings, and view average ratings. The application includes user authentication, store management, rating functionality, and an admin dashboard for monitoring platform statistics.
+A Full Stack Store Rating Platform built using React, NestJS, MySQL, and TypeORM. Users can register, log in, browse stores, search stores, submit ratings, and view average ratings. Administrators can monitor platform statistics through a dedicated dashboard.
+
+---
+
+## 🔗 GitHub Repository
+
+https://github.com/shubhu-io/Store-Rating-App
 
 ---
 
@@ -9,9 +15,9 @@ A full-stack web application that allows users to discover stores, submit rating
 ### 👤 User Features
 
 * User Registration
-* Secure Login
-* View Available Stores
-* Search Stores by Name
+* User Login
+* Store Listing
+* Search Stores
 * Submit Ratings (1–5 Stars)
 * View Average Store Ratings
 * Logout
@@ -19,9 +25,9 @@ A full-stack web application that allows users to discover stores, submit rating
 ### 🛠️ Admin Features
 
 * Admin Dashboard
-* Total Registered Users
-* Total Stores
-* Total Ratings Submitted
+* Total Users Count
+* Total Stores Count
+* Total Ratings Count
 * System Overview
 
 ---
@@ -87,14 +93,23 @@ StoreRatingApp
 │
 ├── backend
 │   ├── src
-│   └── package.json
+│   ├── package.json
+│   └── README.md
 │
 ├── frontend
-│   ├── src
 │   ├── public
-│   └── package.json
+│   ├── src
+│   ├── package.json
+│   └── vite.config.js
 │
 ├── screenshots
+│   ├── login.png
+│   ├── register.png
+│   ├── stores.png
+│   ├── search.png
+│   ├── rating.png
+│   ├── dashboard.png
+│   └── database.png
 │
 └── README.md
 ```
@@ -106,7 +121,7 @@ StoreRatingApp
 ### Clone Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/shubhu-io/Store-Rating-App.git
 ```
 
 ### Backend Setup
@@ -119,6 +134,12 @@ npm install
 npm run start:dev
 ```
 
+Backend will run on:
+
+```text
+http://localhost:5500
+```
+
 ### Frontend Setup
 
 ```bash
@@ -129,11 +150,17 @@ npm install
 npm run dev
 ```
 
+Frontend will run on:
+
+```text
+http://localhost:5173
+```
+
 ---
 
 ## 🗄️ Database Setup
 
-Create MySQL database:
+Create MySQL Database:
 
 ```sql
 CREATE DATABASE store_rating;
@@ -148,11 +175,16 @@ backend/src/app.module.ts
 Example:
 
 ```ts
-host: 'localhost',
-port: 3306,
-username: 'root',
-password: 'your_password',
-database: 'store_rating',
+TypeOrmModule.forRoot({
+  type: 'mysql',
+  host: 'localhost',
+  port: 3306,
+  username: 'root',
+  password: 'your_password',
+  database: 'store_rating',
+  synchronize: true,
+  autoLoadEntities: true,
+})
 ```
 
 ---
@@ -189,14 +221,16 @@ GET /admin/dashboard
 
 ## ✨ Highlights
 
-* Responsive User Interface
-* Role-Based Access (User/Admin)
+* Responsive UI
 * Store Search Functionality
-* Real-Time Average Rating Display
-* MySQL Database Integration
-* RESTful APIs using NestJS
-* Modern Dashboard UI
+* Rating System
+* Average Rating Calculation
+* MySQL Integration
+* REST API Architecture
+* Role-Based Access Control
+* Admin Dashboard
 * Custom Logo & Favicon
+* Professional UI Design
 
 ---
 
@@ -208,7 +242,13 @@ B.Tech Computer Science & Engineering
 
 Aurangabad, Maharashtra
 
-LinkedIn: https://www.linkedin.com/in/shubham-mane-dev/
+LinkedIn:
+
+https://www.linkedin.com/in/shubham-mane-dev/
+
+GitHub:
+
+https://github.com/shubhu-io
 
 ---
 
